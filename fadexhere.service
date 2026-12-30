@@ -1,0 +1,17 @@
+[Unit]
+Description=FADExHERE Web Control Panel & Bot Engine
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/fadexhere
+Environment="PORT=30045"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/usr/bin/python3 /opt/fadexhere/app.py
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
